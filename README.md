@@ -8,6 +8,21 @@ Modelo testado: impresso, montado no rádio e funcionando.
 
 ![Corte da peça](corte.svg)
 
+## Fotos
+
+Resultado final: o rádio com a capa nova impressa em TPU está à **esquerda**; o da direita tem a capa de borracha original.
+
+<p>
+<img src="fotos/05-pronto-frente.jpg" width="49%"> <img src="fotos/06-pronto-frente-2.jpg" width="49%">
+</p>
+<p><img src="fotos/07-pronto-lado.jpg" width="40%"></p>
+
+Antes: a antena sem a capa quebrada, mostrando o colar amarelo com o dente e a mola.
+
+<p>
+<img src="fotos/01-sem-capa-colar.jpg" width="24%"> <img src="fotos/02-sem-capa-topo.jpg" width="24%"> <img src="fotos/03-sem-capa-mola.jpg" width="24%"> <img src="fotos/04-mola-exposta.jpg" width="24%">
+</p>
+
 ## Medidas
 
 | Item | Medida |
@@ -32,6 +47,7 @@ cortada à mão depois da impressão (veja "Acabamento").
 | `t400_antenna_cover.stl` | A peça pronta para fatiar |
 | `t400_antenna_cover_TPU_K1.gcode` | G-code fatiado no OrcaSlicer para Creality K1, bico 0,4 mm, TPU 95A |
 | `corte.svg` | Desenho em corte com as medidas |
+| `fotos/` | Fotos antes e depois (sem metadados) |
 
 Para gerar o STL pelo script:
 
@@ -85,5 +101,6 @@ T400 two-way radio. Tested and working.
   `trimesh`), the STL, and an OrcaSlicer G-code for the Creality K1.
 - **Print:** TPU 95A, upright, no supports, 0.2 mm layers, 4 walls, 15% gyroid,
   225 °C nozzle, 45 °C bed, 25–30 mm/s walls, 0.8 mm retraction.
+- **Photos:** see `fotos/`. In the finished photos, the radio with the printed cover is on the left; the right one has the original rubber cover.
 - **Post-processing:** there is no modelled latch. Cut a slot for the yellow
   collar tab by hand (~2.9 mm wide) inside the base, then push the cover on.
