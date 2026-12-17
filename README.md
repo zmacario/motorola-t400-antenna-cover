@@ -89,6 +89,10 @@ passos de 0,2 mm) e imprima de novo.
 
 ---
 
+## Licença
+
+Domínio público, pela [CC0 1.0 Universal](LICENSE): pode imprimir, modificar, vender e redistribuir à vontade, sem precisar pedir nem dar crédito. Vale para todos os arquivos do repositório, fotos incluídas. "Motorola" e "Talkabout" são marcas da Motorola; este projeto não tem ligação com a empresa.
+
 ## English
 
 3D-printed replacement for the rubber antenna cover of the Motorola Talkabout
@@ -104,3 +108,4 @@ T400 two-way radio. Tested and working.
 - **Photos:** see `fotos/`. In the finished photos, the radio with the printed cover is on the left; the right one has the original rubber cover.
 - **Post-processing:** there is no modelled latch. Cut a slot for the yellow
   collar tab by hand (~2.9 mm wide) inside the base, then push the cover on.
+- **License:** public domain ([CC0 1.0](LICENSE)), photos included. Not affiliated with Motorola.
