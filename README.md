@@ -46,6 +46,7 @@ cortada à mão depois da impressão (veja "Acabamento").
 | `gen_stl.py` | Gera o STL sem OpenSCAD, em Python, com os mesmos parâmetros do `.scad` |
 | `t400_antenna_cover.stl` | A peça pronta para fatiar |
 | `t400_antenna_cover_TPU_K1.gcode` | G-code fatiado no OrcaSlicer para Creality K1, bico 0,4 mm, TPU 95A |
+| `orcaslicer/` | Perfis do OrcaSlicer usados no G-code: filamento, processo e impressora (veja "Perfis do OrcaSlicer") |
 | `corte.svg` | Desenho em corte com as medidas |
 | `fotos/` | Fotos antes e depois (sem metadados) |
 
@@ -74,6 +75,24 @@ Impresso em **TPU 95A** numa **Creality K1** (extrusora direct drive), fatiado n
 
 O teto do túnel da mola é plano e sai em ponte, assim como os degraus internos
 de 1 mm. Com TPU isso sai bem sem suporte.
+
+### Perfis do OrcaSlicer
+
+A pasta `orcaslicer/` tem os três perfis de usuário com que o G-code foi fatiado:
+
+| Arquivo | Tipo | Herda de |
+|---|---|---|
+| `TPU 95A - Capa T400 @K1.json` | Filamento | Generic TPU @Creality |
+| `0.20mm Capa T400 TPU @K1.json` | Processo | 0.20mm Standard @Creality K1 (0.4 nozzle) |
+| `Creality K1 (0.4 nozzle) - Copy.json` | Impressora | Creality K1 (0.4 nozzle) |
+
+Para importar: no OrcaSlicer, **Arquivo > Importar > Importar configurações...**
+e escolha os três `.json` (o perfil da impressora Creality K1 do sistema
+precisa estar instalado). Outra opção é copiar cada arquivo para a pasta de
+perfis de usuário (no macOS, `~/Library/Application Support/OrcaSlicer/user/default/`,
+nas subpastas `filament`, `process` e `machine`) com o OrcaSlicer fechado.
+O perfil da impressora não traz o endereço de rede da K1; configure o seu em
+**Conexão** depois de importar.
 
 ## Acabamento e montagem
 
@@ -105,6 +124,8 @@ T400 two-way radio. Tested and working.
   `trimesh`), the STL, and an OrcaSlicer G-code for the Creality K1.
 - **Print:** TPU 95A, upright, no supports, 0.2 mm layers, 4 walls, 15% gyroid,
   225 °C nozzle, 45 °C bed, 25–30 mm/s walls, 0.8 mm retraction.
+- **OrcaSlicer profiles:** `orcaslicer/` holds the filament, process and printer
+  user presets used for the G-code. Import them with File > Import > Import Configs.
 - **Photos:** see `fotos/`. In the finished photos, the radio with the printed cover is on the left; the right one has the original rubber cover.
 - **Post-processing:** there is no modelled latch. Cut a slot for the yellow
   collar tab by hand (~2.9 mm wide) inside the base, then push the cover on.
