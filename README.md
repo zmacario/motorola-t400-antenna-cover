@@ -1,0 +1,89 @@
+# Capa de antena para Motorola Talkabout T400 (impressão 3D)
+
+Peça de reposição, impressa em 3D, para a capa de borracha da antena do rádio
+Motorola Talkabout T400. A capa original racha perto da base com o tempo; esta
+versão em TPU encaixa no colar amarelo da antena e cobre a mola, como a original.
+
+Modelo testado: impresso, montado no rádio e funcionando.
+
+![Corte da peça](corte.svg)
+
+## Medidas
+
+| Item | Medida |
+|---|---|
+| Altura total | 81 mm (~80 mm visíveis com a capa montada) |
+| Diâmetro externo na base | 15,6 mm |
+| Diâmetro externo na ponta | 11 mm, com cúpula fechada de 3 mm |
+| Furo interno, da base para cima | Ø11,3 mm × 10 mm (encaixe no colar) |
+| | Ø9,3 mm × 7 mm (degrau do meio) |
+| | Ø7 mm × 58 mm (túnel da mola, topo a 75 mm) |
+| Ponta | ~6 mm maciços acima do túnel |
+
+A peça é redonda e não tem trava modelada. A entrada do dente do colar é
+cortada à mão depois da impressão (veja "Acabamento").
+
+## Arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `t400_antenna_cover.scad` | Modelo paramétrico para OpenSCAD (use o painel Customizer para ajustar as medidas) |
+| `gen_stl.py` | Gera o STL sem OpenSCAD, em Python, com os mesmos parâmetros do `.scad` |
+| `t400_antenna_cover.stl` | A peça pronta para fatiar |
+| `t400_antenna_cover_TPU_K1.gcode` | G-code fatiado no OrcaSlicer para Creality K1, bico 0,4 mm, TPU 95A |
+| `corte.svg` | Desenho em corte com as medidas |
+
+Para gerar o STL pelo script:
+
+```bash
+pip install manifold3d trimesh numpy
+python gen_stl.py
+```
+
+Se mudar alguma medida, mude nos dois arquivos (`.scad` e `gen_stl.py`) para
+eles continuarem iguais.
+
+## Impressão
+
+Impresso em **TPU 95A** numa **Creality K1** (extrusora direct drive), fatiado no
+**OrcaSlicer**. Resultado: ~1h07 de impressão, ~9 g de filamento, 405 camadas.
+
+- Em pé, com a base na mesa, sem suporte.
+- Brim de 4 mm.
+- Camada 0,2 mm, 4 paredes, preenchimento 15% giroide.
+- Bico 225 °C, mesa 45 °C, ventoinha 100%.
+- Parede externa 25 mm/s, parede interna 30 mm/s, fluxo máximo 3,5 mm³/s.
+- Retração 0,8 mm.
+- Costura atrás.
+
+O teto do túnel da mola é plano e sai em ponte, assim como os degraus internos
+de 1 mm. Com TPU isso sai bem sem suporte.
+
+## Acabamento e montagem
+
+1. Tire o brim.
+2. Com um estilete, corte na parede interna da base uma fenda para o dente
+   amarelo do colar da antena, na largura do dente (~2,9 mm) e na altura que
+   ele precisa para entrar.
+3. Encaixe a capa sobre a mola, alinhando a fenda com o dente, e empurre até
+   o fundo.
+
+Se o encaixe ficar frouxo ou justo demais, ajuste `socket_d` no modelo (em
+passos de 0,2 mm) e imprima de novo.
+
+---
+
+## English
+
+3D-printed replacement for the rubber antenna cover of the Motorola Talkabout
+T400 two-way radio. Tested and working.
+
+- **Size:** 81 mm tall, 15.6 mm OD at the base tapering to 11 mm with a closed
+  dome tip. Inner bore from the base: Ø11.3 × 10 mm (collar), Ø9.3 × 7 mm,
+  Ø7 × 58 mm (spring channel).
+- **Files:** parametric OpenSCAD model, a Python generator (`manifold3d` +
+  `trimesh`), the STL, and an OrcaSlicer G-code for the Creality K1.
+- **Print:** TPU 95A, upright, no supports, 0.2 mm layers, 4 walls, 15% gyroid,
+  225 °C nozzle, 45 °C bed, 25–30 mm/s walls, 0.8 mm retraction.
+- **Post-processing:** there is no modelled latch. Cut a slot for the yellow
+  collar tab by hand (~2.9 mm wide) inside the base, then push the cover on.
